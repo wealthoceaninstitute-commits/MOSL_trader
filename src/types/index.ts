@@ -1,0 +1,138 @@
+export type StreamStatus = 'off' | 'connecting' | 'live' | 'error'
+
+export interface Client {
+  id: number
+  user_id: number
+  name: string
+  client_id: string
+  api_key_hint: string
+  has_api_secret: boolean
+  has_totp: boolean
+  has_password: boolean
+  has_two_fa: boolean
+  capital: number
+  qty_multiplier: number
+  copy_enabled: boolean
+  is_active: boolean
+  is_live: boolean
+  token_expiry?: string | null
+  stream: StreamStatus
+  available_margin?: number | null
+}
+
+export interface Group {
+  id: number
+  name: string
+  multiplier: number
+  members: { id: number; name: string; client_id: string; is_live: boolean }[]
+}
+
+export type Bucket = 'pending' | 'traded' | 'rejected' | 'cancelled' | 'others'
+
+export interface Order {
+  key: string
+  order_id: string
+  client_id: number
+  client_name: string
+  exchange: string
+  token: number
+  symbol: string
+  side: 'BUY' | 'SELL' | string
+  order_type: string
+  product: string
+  duration: string
+  qty: number
+  filled: number
+  remaining: number
+  lot_size: number
+  price: number
+  trigger_price: number
+  avg_price: number
+  status: string
+  bucket: Bucket
+  error: string
+  placed_at: string
+  last_modified: string
+  tag: string
+}
+
+export interface Position {
+  key: string
+  client_id: number
+  client_name: string
+  exchange: string
+  token: number
+  tick: string
+  symbol: string
+  product: string
+  net_qty: number
+  buy_qty: number
+  sell_qty: number
+  buy_amount: number
+  sell_amount: number
+  buy_avg: number
+  sell_avg: number
+  ltp: number
+  booked: number
+  mtm: number
+}
+
+export interface Holding {
+  key: string
+  client_id: number
+  client_name: string
+  symbol: string
+  isin: string
+  exchange: string
+  token: number
+  tick: string
+  qty: number
+  blocked: number
+  avg_price: number
+}
+
+export interface Tick {
+  l?: number   // last price
+  c?: number   // previous close
+  o?: number
+  h?: number
+  lo?: number
+  v?: number   // cumulative volume
+  b?: number   // best bid
+  a?: number   // best ask
+  t?: number
+}
+
+export interface Scrip {
+  exchange: string
+  token: number
+  symbol: string
+  label: string
+  name: string
+  instrument: string
+  expiry: string | null
+  strike: number
+  option_type: string
+  lot_size: number
+  tick_size: number
+  key: string
+}
+
+export interface WatchItem {
+  exchange: string
+  token: number
+  symbol: string
+  lot_size: number
+  key: string
+}
+
+export interface CopySetup {
+  id: number
+  name: string
+  master_client_id: number
+  enabled: boolean
+  children: { client_id: number; multiplier: number }[]
+  created_at: string
+}
+
+export interface User { id: number; email: string; name: string }
